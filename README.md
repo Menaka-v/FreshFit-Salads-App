@@ -4,7 +4,7 @@ An organic diet salad ordering web application with an interactive **Build Your 
 
 ## Live Demo
 
-- **Live Site:** _Add your Netlify URL here after deploying (e.g., `https://freshfit-salads.netlify.app`)_
+- **Live Site:** https://freshfit-salads.netlify.app/
 - **Preview GIF:**
 
 ![FreshFit Salads Demo](./docs/demo.gif)<img width="800" height="354" alt="ScreenRecording2026-12-29150617-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/1753a34e-4f31-440a-914e-7431cfae463b" />
