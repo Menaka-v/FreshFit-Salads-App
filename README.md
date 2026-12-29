@@ -43,22 +43,6 @@ An organic diet salad ordering web application with an interactive **Build Your 
    ```bash
    npm run dev
    ```
-
-## Deploy to Netlify
-
-This project already includes `netlify.toml` and `public/_redirects` so React Router routes (`/menu`, `/builder`, `/pricing`, `/profile`, etc.) work cleanly on page refresh.
-
-1. Push this repository to GitHub.
-2. Sign in to [Netlify](https://app.netlify.com/) → **Add new site → Import an existing project → GitHub**.
-3. Select your `freshfit-salads` repository.
-4. Confirm the build settings (auto-detected from `netlify.toml`):
-   - **Build command:** `npm run build`
-   - **Publish directory:** `dist`
-5. Open **Site configuration → Environment variables** and add:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-6. Click **Deploy site**.
-
 ## License
 
 Built for learning and portfolio demonstration.
