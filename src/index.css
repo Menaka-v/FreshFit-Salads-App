@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #FBF9F4;
+    color: #1D3124;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Light warm photography enhancement */
+.photo-warm {
+  filter: saturate(1.05) brightness(1.03);
+}
+
+/* Subtle organic botanical pattern backdrop */
+.leaf-pattern-bg {
+  background-color: #FBF9F4;
+  background-image: radial-gradient(rgba(74, 124, 89, 0.06) 1px, transparent 1px),
+    radial-gradient(rgba(138, 177, 125, 0.06) 1px, #FBF9F4 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+/* Natural linen / light wood table surface for the Top-Down Ceramic Salad Bowl */
+.linen-table-surface {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(166, 145, 118, 0.04) 0px,
+      rgba(166, 145, 118, 0.04) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(166, 145, 118, 0.035) 0px,
+      rgba(166, 145, 118, 0.035) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    radial-gradient(circle at 50% 42%, #F6F1E7 0%, #EBE3D3 68%, #DFD5C1 100%);
+}
+
+/* Continuous horizontal ingredient marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Gentle Ken Burns slow zoom for hero images */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-ken-burns {
+    animation: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "FreshFit Salads",
+  "description": "Personalized diet salad ordering platform with custom macro-tracked salad builder, fresh memberships, and nutrition analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
