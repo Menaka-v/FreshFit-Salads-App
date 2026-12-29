@@ -44,11 +44,43 @@ import type {
 // ---------------------------------------------------------------------------
 // 1. SUPABASE CLIENT INITIALIZATION
 // ---------------------------------------------------------------------------
-const SUPABASE_URL =
-  import.meta.env.VITE_SUPABASE_URL?.trim() || 'https://yaftfhbwangbzaosyvat.supabase.co';
+const DEFAULT_SUPABASE_URL = 'https://yaftfhbwangbzaosyvat.supabase.co';
+const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_OVpny0Z0LnYEYnUlL-IIlQ_oOOOLwg7';
+
+function cleanEnvValue(value?: string): string {
+  return (value || '').trim().replace(/^['"]+|['"]+$/g, '').trim();
+}
+
+function normalizeSupabaseUrl(raw?: string): string {
+  const cleaned = cleanEnvValue(raw);
+  if (!cleaned) return DEFAULT_SUPABASE_URL;
+
+  // Handle accidental bare project reference (e.g. "yaftfhbwangbzaosyvat")
+  if (/^[a-z0-9]{15,30}$/i.test(cleaned)) {
+    return `https://${cleaned}.supabase.co`;
+  }
+
+  const withProtocol = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+  try {
+    const parsed = new URL(withProtocol);
+    // Handle accidental Supabase Dashboard URL paste
+    const dashboardMatch =
+      parsed.hostname === 'supabase.com'
+        ? parsed.pathname.match(/^\/dashboard\/project\/([a-z0-9-]+)/i)
+        : null;
+    if (dashboardMatch) {
+      return `https://${dashboardMatch[1]}.supabase.co`;
+    }
+    // Always use only the clean origin so /rest/v1 or /auth/v1 is never duplicated
+    return parsed.origin;
+  } catch {
+    return DEFAULT_SUPABASE_URL;
+  }
+}
+
+const SUPABASE_URL = normalizeSupabaseUrl(import.meta.env.VITE_SUPABASE_URL);
 const SUPABASE_ANON_KEY =
-  import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() ||
-  'sb_publishable_OVpny0Z0LnYEYnUlL-IIlQ_oOOOLwg7';
+  cleanEnvValue(import.meta.env.VITE_SUPABASE_ANON_KEY) || DEFAULT_SUPABASE_ANON_KEY;
 
 export const isSupabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
