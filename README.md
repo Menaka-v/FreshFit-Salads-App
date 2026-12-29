@@ -48,7 +48,8 @@ An organic diet salad ordering web application with an interactive **Build Your 
 
 **Menaka V** — Aspiring Data Analyst | Exploring GenAI & Web Tools
 - **GitHub:** [github.com/Menaka-v](https://github.com/Menaka-v)
-- **LinkedIn:** [https://linkedin.com](https://www.linkedin.com/in/menaka-v-b68360315/)
+- **LinkedIn:** [linkedin.com/in/menaka-v-b68360315](https://www.linkedin.com/in/menaka-v-b68360315/)
+
 
 ## License
 
