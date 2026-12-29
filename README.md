@@ -7,12 +7,8 @@ An organic diet salad ordering web application with an interactive **Build Your 
 - **Live Site:** _Add your Netlify URL here after deploying (e.g., `https://freshfit-salads.netlify.app`)_
 - **Preview GIF:**
 
-![FreshFit Salads Demo](./docs/demo.gif)
+![FreshFit Salads Demo](./docs/demo.gif)<img width="800" height="354" alt="ScreenRecording2026-12-29150617-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/1753a34e-4f31-440a-914e-7431cfae463b" />
 
-> **How to add your recorded demo GIF:**
-> 1. Record a short 10–20 second screen clip walking through the Hero slideshow, Menu, Build Your Own Salad, and Membership cards.
-> 2. Convert the video to a GIF (using a free tool like [ezgif.com/video-to-gif](https://ezgif.com/video-to-gif) or ScreenToGif, keeping it under 10 MB).
-> 3. In GitHub, open this repository → click **Add file → Upload files**, create a `docs/` folder by naming the file `docs/demo.gif` (or simply drag-and-drop your GIF directly into the GitHub `README.md` editor to auto-embed it), and commit.
 
 ## Features
 
